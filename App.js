@@ -1,19 +1,22 @@
-import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import React, { useState } from 'react';
+
+import { StyleSheet, Text, TextInput, Image, TouchableOpacity, View } from 'react-native';
+
 
 export default function App() {
-  const [valor1, setValor1] = useState('');
-  const [valor2, setValor2] = useState('');
-  const [resultado, setResultado] = useState('');
+  var [valor1, setValor1] = useState('');
+  var [valor2, setValor2] = useState('');
+  var [resultado, setResultado] = useState('');
 
-  const calcular = (operador) => {
+  var calcular = (operador) => {
     if (valor1 === '' || valor2 === '') {
-      setResultado('Preencha os dois números!');
+      setResultado('Preencha os dois números, amigo!');
       return;
     }
 
-    const num1 = Number(valor1);
-    const num2 = Number(valor2);
-    let res = 0;
+    var num1 = Number(valor1);
+    var num2 = Number(valor2);
+    var res = 0;
 
     if (operador === '+') {
       res = num1 + num2;
@@ -22,8 +25,12 @@ export default function App() {
     } else if (operador === '*') {
       res = num1 * num2;
     } else if (operador === '/') {
-      if (num2 === 0) {
-        setResultado('Não pode dividir por zero, migo :c');
+      if (num1 === 0) {
+        setResultado('Não pode dividir por zero, amigo :c');
+        return;
+      }
+       if (num2 === 0) {
+        setResultado('Não pode dividir por zero, amigo :c');
         return;
       }
       res = num1 / num2;
@@ -32,14 +39,18 @@ export default function App() {
     setResultado('Resultado: ' + res);
   };
 
+
   return (
     <View style={styles.container}>
-      <Text style={styles.titulo}>Micro-mini calculadora!</Text>
+
+      <Image source={require('./assets/mini-micro.png')} style={styles.imagem} />
+
+
 
       <TextInput
         style={styles.input}
         placeholder="Digite o primeiro número!"
-        keyboardType="numeric"
+        keyboardType="default"
         onChangeText={setValor1}
         value={valor1}
       />
@@ -47,7 +58,7 @@ export default function App() {
       <TextInput
         style={styles.input}
         placeholder="Digite o segundo número!"
-        keyboardType="numeric"
+        keyboardType="default"
         onChangeText={setValor2}
         value={valor2}
       />
@@ -75,52 +86,58 @@ export default function App() {
   );
 }
 
-const styles = StyleSheet.create({
+var styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#EDCADB',
+    backgroundColor: '#f8e8f0',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 20,
+    padding: 20
   },
   titulo: {
     fontSize: 26,
     fontWeight: 'bold',
     marginBottom: 20,
-    color: '#DF5198'
+    color: '#a3899c'
   },
   input: {
     width: '100%',
     height: 50,
-    borderColor: '#97BBE9',
+    borderColor: '#ebd9a0',
     borderWidth: 2,
     borderRadius: 10,
     paddingHorizontal: 10,
     fontSize: 18,
     backgroundColor: '#fff',
-    marginBottom: 10,
+    marginBottom: 10
   },
   botoes: {
     flexDirection: 'row',
     justifyContent: 'space-around',
     width: '100%',
-    marginVertical: 20,
+    marginVertical: 20
   },
   botao: {
-    backgroundColor: '#5581B1',
+    backgroundColor: '#a3899c',
     paddingVertical: 12,
     paddingHorizontal: 20,
-    borderRadius: 8,
+    borderRadius: 15
   },
   botaoTexto: {
     color: '#fff',
   fontSize: 22,
-    fontWeight: 'bold',
+    fontWeight: 'bold'
   },
   resultado: {
     fontSize: 22,
-    color: '#DF5198',
+    color: '#a3899c',
     marginTop: 15,
     fontWeight: 'bold',
+    backgroundColor: '#ebd9a0'
   },
+  imagem: {
+    width: 300,
+    height: 300,
+    marginBottom: 0
+  }
 });
